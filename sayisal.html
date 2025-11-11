@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LGS Sayısal Oturumu Geri Sayım</title>
+  <style>
+    :root {
+      --bg: #e0f2fe;
+      --card: #ffffff;
+      --accent: #3b82f6;
+      --accent2: #60a5fa;
+      --text: #1f2937;
+    }
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg), #bfdbfe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 16px;
+      color: var(--text);
+    }
+    .container {
+      text-align: center;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      padding: 24px;
+      width: 420px;
+      max-width: 95%;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 { color: var(--accent); margin-bottom: 12px; }
+    .timer {
+      font-size: 64px;
+      font-weight: bold;
+      margin: 24px 0;
+      color: var(--accent2);
+    }
+    .buttons button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 0 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .buttons button:hover { background: var(--accent2); }
+    .alert {
+      margin-top: 20px;
+      font-weight: 600;
+      color: #1e3a8a;
+      background: #e0f2fe;
+      border: 1px solid #60a5fa;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
+    }
+    footer {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💙 LGS Sayısal Oturumu 💙</h1>
+    <div class="timer" id="time">80:00</div>
+    <div class="buttons">
+      <button id="start">Başlat</button>
+      <button id="pause">Duraklat</button>
+      <button id="reset">Sıfırla</button>
+    </div>
+    <div class="alert" id="alertBox"></div>
+    <footer>💫 Kağan Efe — İYİLİKSEVER 💫</footer>
+  </div>
+
+  <script>
+    let duration = 80 * 60; // 80 dk
+    let remaining = duration;
+    let timer = null;
+
+    const timeDisplay = document.getElementById('time');
+    const alertBox = document.getElementById('alertBox');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function showAlert(msg) {
+      alertBox.innerText = msg;
+      alertBox.style.display = 'block';
+      setTimeout(() => alertBox.style.display = 'none', 8000);
+    }
+
+    function updateTimer() {
+      remaining--;
+      timeDisplay.textContent = formatTime(remaining);
+
+      if (remaining === 40 * 60) showAlert('Matematik süresi bitti, Fen Bilgisi başlıyor!');
+      if (remaining === 5 * 60) showAlert('Sayısal oturumu bitmek üzere, 5 dakika kaldı!');
+      if (remaining <= 0) {
+        clearInterval(timer);
+        showAlert('💙 Sayısal oturumu sona erdi!');
+      }
+    }
+
+    document.getElementById('start').onclick = () => {
+      if (!timer) timer = setInterval(updateTimer, 1000);
+    };
+    document.getElementById('pause').onclick = () => {
+      clearInterval(timer);
+      timer = null;
+    };
+    document.getElementById('reset').onclick = () => {
+      clearInterval(timer);
+      timer = null;
+      remaining = duration;
+      timeDisplay.textContent = formatTime(remaining);
+    };
+  </script>
+</body>
+</html>
